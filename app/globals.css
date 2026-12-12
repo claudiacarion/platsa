@@ -1,26 +1,146 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans-VariableFont.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-brand: #244b70;
+  --color-primary: #356f9f;
+  --color-primary-light: #85A8C5;
+
+  --color-black: #263445;
+  --color-white: #ffffff;
+  --color-gray: #e2e8f0;
+  --color-background: #FBFBFA;
+  --color-text-secondary: #475569;
+
+  --color-success: #347653;
+  --color-success-light: #B5CDC0;
+  --color-success-text: #286442;
+
+  --color-danger: #a84b45;
+  --color-danger-light: #DFBEBB;
+  --color-danger-text: #913c36;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-black);
+  font-family: "DM Sans", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+label {
+  font-weight: 500;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.button-primary,
+.button-secondary {
+  border-radius: 0.5rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+.button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.button-secondary {
+  background-color: var(--color-primary-light);
+  color: var(--color-brand);
+}
+
+.footer-button {
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary-light);
+  color: var(--color-brand);
+  font-size: 16px;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) {
+  .button-primary:hover {
+    background-color: var(--color-brand);
+  }
+
+  .button-secondary:hover {
+    background-color: #d5e5f1;
+  }
+
+  .footer-button:hover {
+    background-color: #d5e5f1;
+  }
+}
+
+.status-available {
+  background-color: var(--color-success-light);
+  color: var(--color-success-text);
+}
+
+.status-occupied {
+  background-color: var(--color-danger-light);
+  color: var(--color-danger-text);
+}
+
+@layer components {
+  .hover-lilac,
+  .hover-apricot {
+    transition: background-color 150ms ease;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+  }
 }
