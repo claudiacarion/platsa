@@ -59,6 +59,13 @@ label {
   font-weight: 500;
 }
 
+textarea:focus,
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
 button {
   cursor: pointer;
 }
