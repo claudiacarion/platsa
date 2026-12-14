@@ -1,13 +1,6 @@
-import type { Resident } from "@/types";
+import type { DeleteResidentProps } from "@/types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-
-type DeleteResidentProps = {
-  resident: Resident;
-  saveError: string;
-  onClose: () => void;
-  onDelete: () => void;
-};
 
 const DeleteResident = ({ resident, saveError, onClose, onDelete }: DeleteResidentProps) => {
   const hasParkingSpaces = resident.parkingSpaces.length > 0;

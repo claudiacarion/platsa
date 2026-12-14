@@ -1,16 +1,6 @@
-import type { FormEvent } from "react";
+import { AddResidentProps } from '@/types';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-
-type AddResidentProps = {
-  name: string;
-  apartmentNumber: string;
-  saveError: string;
-  setName: (value: string) => void;
-  setApartmentNumber: (value: string) => void;
-  onClose: () => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-};
 
 const AddResident = ({
   name,

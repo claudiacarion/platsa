@@ -1,11 +1,7 @@
 import ParkingStatus from "@/components/ParkingStatus";
-import type { ParkingListProps } from "@/types";
+import type { ParkingListPropsWithDelete } from "@/types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
-
-type ParkingListPropsWithDelete = ParkingListProps & {
-  onDelete: (space: ParkingListProps["spaces"][number]) => void;
-};
 
 const ParkingList = ({ spaces, onEdit, onDelete }: ParkingListPropsWithDelete) => {
   return (

@@ -1,17 +1,6 @@
-
-import type { FormEvent } from "react";
+import { EditResidentProps } from "@/types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
-
-type EditResidentProps = {
-  name: string;
-  apartmentNumber: string;
-  saveError: string;
-  setName: (value: string) => void;
-  setApartmentNumber: (value: string) => void;
-  onClose: () => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-};
 
 const EditResident = ({
   name,
@@ -27,12 +16,7 @@ const EditResident = ({
       <div className="mb-6 flex items-center justify-between">
         <h2 className="text-xl font-semibold text-brand">Redigera boende</h2>
 
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Stäng"
-          className="text-text-secondary hover:text-brand"
-        >
+        <button type="button" onClick={onClose} aria-label="Stäng" className="text-text-secondary hover:text-brand">
           <FontAwesomeIcon icon={faXmark} className="text-xl" />
         </button>
       </div>
@@ -76,15 +60,11 @@ const EditResident = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-gray px-4 py-2 text-sm text-brand hover:bg-background"
-          >
+            className="rounded-lg border border-gray px-4 py-2 text-sm text-brand hover:bg-background">
             Avbryt
           </button>
 
-          <button
-            type="submit"
-            className="rounded-lg bg-brand px-4 py-2 text-sm text-white hover:bg-primary"
-          >
+          <button type="submit" className="rounded-lg bg-brand px-4 py-2 text-sm text-white hover:bg-primary">
             Spara ändringar
           </button>
         </div>

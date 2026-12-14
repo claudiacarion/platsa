@@ -1,12 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
-import type { Resident } from "@/types";
-
-type ResidentTableProps = {
-  residents: Resident[];
-  onEdit: (resident: Resident) => void;
-  onDelete: (resident: Resident) => void;
-};
+import type { ResidentTableProps } from "@/types";
 
 const ResidentTable = ({ residents, onEdit, onDelete }: ResidentTableProps) => {
   return (

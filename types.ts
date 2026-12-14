@@ -38,6 +38,10 @@ export type ParkingListProps = {
   onEdit: (space: ParkingSpace) => void;
 };
 
+export type ParkingListPropsWithDelete = ParkingListProps & {
+  onDelete: (space: ParkingListProps["spaces"][number]) => void;
+};
+
 export type ParkingStatusProps = {
   status: ParkingSpace["status"];
   occupied: boolean;
@@ -124,4 +128,45 @@ export type ParkingTableProps = {
   spaces: ParkingSpace[];
   onEdit: (space: ParkingSpace) => void;
   onDelete: (space: ParkingSpace) => void;
+};
+
+export type AddResidentProps = {
+  name: string;
+  apartmentNumber: string;
+  saveError: string;
+  setName: (value: string) => void;
+  setApartmentNumber: (value: string) => void;
+  onClose: () => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+};
+
+export type DeleteParkingProps = {
+  space: ParkingSpace;
+  saveError: string;
+  saving: boolean;
+  onClose: () => void;
+  onDelete: () => void;
+};
+
+export type DeleteResidentProps = {
+  resident: Resident;
+  saveError: string;
+  onClose: () => void;
+  onDelete: () => void;
+};
+
+export type EditResidentProps = {
+  name: string;
+  apartmentNumber: string;
+  saveError: string;
+  setName: (value: string) => void;
+  setApartmentNumber: (value: string) => void;
+  onClose: () => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
+};
+
+export type ResidentTableProps = {
+  residents: Resident[];
+  onEdit: (resident: Resident) => void;
+  onDelete: (resident: Resident) => void;
 };

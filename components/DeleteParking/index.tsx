@@ -1,12 +1,4 @@
-import type { ParkingSpace } from "@/types";
-
-type DeleteParkingProps = {
-  space: ParkingSpace;
-  saveError: string;
-  saving: boolean;
-  onClose: () => void;
-  onDelete: () => void;
-};
+import type { DeleteParkingProps } from "@/types";
 
 const DeleteParking = ({ space, saveError, saving, onClose, onDelete }: DeleteParkingProps) => {
   const isAssigned = space.residentId !== null;

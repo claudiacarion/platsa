@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import type { ParkingSpace, Resident, EditParkingProps } from "@/types";
+import { useState, useMemo } from "react";
+import type { ParkingSpace, EditParkingProps } from "@/types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faXmark, faSearch, faChevronDown, faCheck } from "@fortawesome/free-solid-svg-icons";
 
 const getToday = () => {
   const today = new Date();
@@ -21,12 +21,30 @@ const EditParking = ({ space, residents, onClose, onSave }: EditParkingProps) =>
   const [assignmentStartDate, setAssignmentStartDate] = useState(
     space.residentId ? (space.assignmentStartDate ?? getToday()) : "",
   );
+  const [residentSearch, setResidentSearch] = useState("");
+  const [isResidentDropdownOpen, setIsResidentDropdownOpen] = useState(false);
 
   const hasInvalidAssignment = status !== "active" && residentId !== "";
   const requiresNote = status === "out_of_service";
   const hasValidNote = !requiresNote || statusNote.trim().length > 0;
   const hasValidDate = residentId === "" || assignmentStartDate !== "";
   const canAssign = status === "active";
+
+  const filteredResidents = useMemo(() => {
+    const searchTerm = residentSearch.toLowerCase().trim();
+
+    return residents.filter(resident => {
+      const matchesSearch =
+        resident.name.toLowerCase().includes(searchTerm) || resident.apartmentNumber.toLowerCase().includes(searchTerm);
+
+      const assignedSpaces = resident.parkingSpaces.length;
+      const isCurrentResident = resident.id === space.residentId;
+
+      return matchesSearch && (assignedSpaces < 2 || isCurrentResident);
+    });
+  }, [residents, residentSearch, space.residentId]);
+
+  const selectedResident = residents.find(resident => resident.id === residentId);
 
   const handleResidentChange = (newResidentId: string) => {
     setResidentId(newResidentId);
@@ -123,31 +141,124 @@ const EditParking = ({ space, residents, onClose, onSave }: EditParkingProps) =>
           )}
 
           <div>
-            <label htmlFor="parking-space-resident" className="mb-2 block text-sm font-medium text-black">
+            <label htmlFor="parking-space-resident-search" className="mb-2 block text-sm font-medium text-black">
               Tilldelad boende
             </label>
 
-            <select
-              id="parking-space-resident"
-              value={residentId}
-              onChange={e => handleResidentChange(e.target.value)}
-              disabled={!canAssign}
-              className="min-h-11 w-full rounded-lg border border-gray bg-white px-4 py-2.5 text-base text-black outline-none transition focus:border-primary disabled:cursor-not-allowed disabled:bg-background disabled:opacity-60">
-              <option value="">Ingen tilldelning (ledig)</option>
+            <div className="relative">
+              <div
+                className={`flex min-h-11 w-full items-center rounded-lg border border-gray bg-white transition focus-within:border-primary ${
+                  !canAssign ? "cursor-not-allowed bg-background opacity-60" : ""
+                }`}>
+                <FontAwesomeIcon icon={faSearch} className="ml-4 text-text-secondary" />
 
-              {residents.map((resident: Resident) => {
-                const assignedSpaces = resident.parkingSpaces.length;
-                const isCurrentResident = resident.id === space.residentId;
-                const isAtLimit = assignedSpaces >= 2 && !isCurrentResident;
+                <input
+                  id="parking-space-resident-search"
+                  type="text"
+                  value={
+                    isResidentDropdownOpen
+                      ? residentSearch
+                      : selectedResident
+                        ? `${selectedResident.name} – ${selectedResident.apartmentNumber}`
+                        : ""
+                  }
+                  onChange={e => setResidentSearch(e.target.value)}
+                  onFocus={() => {
+                    if (canAssign) {
+                      setResidentSearch("");
+                      setIsResidentDropdownOpen(true);
+                    }
+                  }}
+                  onKeyDown={e => {
+                    if (e.key === "Escape") {
+                      setIsResidentDropdownOpen(false);
+                      setResidentSearch("");
+                    }
+                  }}
+                  disabled={!canAssign}
+                  placeholder="Sök namn eller lägenhetsnummer..."
+                  autoComplete="off"
+                  className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-base text-black outline-none placeholder:text-text-secondary disabled:cursor-not-allowed"
+                />
 
-                return (
-                  <option key={resident.id} value={resident.id} disabled={isAtLimit}>
-                    {resident.name} – {resident.apartmentNumber}
-                    {isAtLimit ? " (Max 2 platser)" : ""}
-                  </option>
-                );
-              })}
-            </select>
+                {residentId !== "" && canAssign && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      handleResidentChange("");
+                      setResidentSearch("");
+                      setIsResidentDropdownOpen(false);
+                    }}
+                    aria-label="Ta bort tilldelning"
+                    className="flex size-10 shrink-0 items-center justify-center text-text-secondary transition hover:text-danger-text">
+                    <FontAwesomeIcon icon={faXmark} />
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (canAssign) {
+                      setResidentSearch("");
+                      setIsResidentDropdownOpen(!isResidentDropdownOpen);
+                    }
+                  }}
+                  disabled={!canAssign}
+                  aria-label="Visa boende"
+                  className="flex size-10 shrink-0 items-center justify-center text-text-secondary transition hover:text-brand disabled:cursor-not-allowed">
+                  <FontAwesomeIcon icon={faChevronDown} />
+                </button>
+              </div>
+
+              {isResidentDropdownOpen && canAssign && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Stäng lista"
+                    className="fixed inset-0 z-10 cursor-default"
+                    onClick={() => setIsResidentDropdownOpen(false)}
+                  />
+
+                  <div className="absolute left-0 right-0 top-full z-20 mt-1 max-h-60 overflow-y-auto rounded-lg border border-gray bg-white py-1 shadow-lg">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleResidentChange("");
+                        setResidentSearch("");
+                        setIsResidentDropdownOpen(false);
+                      }}
+                      className="w-full px-4 py-3 text-left text-sm text-text-secondary transition hover:bg-background">
+                      Ingen tilldelning (ledig)
+                    </button>
+
+                    {filteredResidents.map(resident => (
+                      <button
+                        key={resident.id}
+                        type="button"
+                        onClick={() => {
+                          handleResidentChange(resident.id);
+                          setResidentSearch("");
+                          setIsResidentDropdownOpen(false);
+                        }}
+                        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-background">
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-medium text-black">{resident.name}</span>
+                          <span className="block text-xs text-text-secondary">Lägenhet {resident.apartmentNumber}</span>
+                        </span>
+
+                        {resident.id === residentId && (
+                          <FontAwesomeIcon icon={faCheck} className="shrink-0 text-success" />
+                        )}
+                      </button>
+                    ))}
+
+                    {filteredResidents.length === 0 && (
+                      <p className="px-4 py-3 text-sm text-text-secondary">Inga boende hittades.</p>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
 
             <p className="mt-1 text-sm text-text-secondary">Varje hushåll kan ha högst två parkeringsplatser.</p>
 
