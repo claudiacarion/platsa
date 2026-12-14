@@ -59,13 +59,6 @@ label {
   font-weight: 500;
 }
 
-textarea:focus,
-input:focus,
-select:focus {
-  outline: none;
-  border-color: var(--color-primary);
-}
-
 button {
   cursor: pointer;
 }
@@ -79,49 +72,6 @@ button:disabled {
   outline-offset: 3px;
 }
 
-.button-primary,
-.button-secondary {
-  border-radius: 0.5rem;
-  font-weight: 600;
-  padding: 10px 16px;
-  transition:
-    background-color 150ms ease,
-    transform 150ms ease;
-}
-
-.button-primary {
-  background-color: var(--color-primary);
-  color: var(--color-white);
-}
-
-.button-secondary {
-  background-color: var(--color-primary-light);
-  color: var(--color-brand);
-}
-
-.footer-button {
-  padding: 0.3rem 0.6rem;
-  border-radius: 0.5rem;
-  background-color: var(--color-primary-light);
-  color: var(--color-brand);
-  font-size: 16px;
-  transition: background-color 150ms ease;
-}
-
-@media (hover: hover) {
-  .button-primary:hover {
-    background-color: var(--color-brand);
-  }
-
-  .button-secondary:hover {
-    background-color: #d5e5f1;
-  }
-
-  .footer-button:hover {
-    background-color: #d5e5f1;
-  }
-}
-
 .status-available {
   background-color: var(--color-success-light);
   color: var(--color-success-text);
@@ -130,17 +80,4 @@ button:disabled {
 .status-occupied {
   background-color: var(--color-danger-light);
   color: var(--color-danger-text);
-}
-
-@layer components {
-  .hover-lilac,
-  .hover-apricot {
-    transition: background-color 150ms ease;
-  }
-}
-
-@media (max-width: 768px) {
-  body {
-    font-size: 16px;
-  }
 }
