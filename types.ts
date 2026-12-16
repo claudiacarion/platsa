@@ -1,3 +1,6 @@
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import type { FormEvent } from "react";
+
 export type ParkingSpace = {
   id: string;
   spaceNumber: string;
@@ -18,8 +21,6 @@ export type Resident = {
 
 export type ModalMode = "add" | "edit" | "delete" | null;
 
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-
 export type Stat = {
   label: string;
   value: number | string;
@@ -36,10 +37,7 @@ export type StatsOverviewProps = {
 export type ParkingListProps = {
   spaces: ParkingSpace[];
   onEdit: (space: ParkingSpace) => void;
-};
-
-export type ParkingListPropsWithDelete = ParkingListProps & {
-  onDelete: (space: ParkingListProps["spaces"][number]) => void;
+  onDelete: (space: ParkingSpace) => void;
 };
 
 export type ParkingStatusProps = {
@@ -90,13 +88,17 @@ export type AddParkingProps = {
   onSave: (area: string, spaceNumber: string) => Promise<void>;
 };
 
-export type ResidentListProps = {
-  residents: Resident[];
-  onEdit: (resident: Resident) => void;
-  onDelete: (resident: Resident) => void;
+export type AreaAvailabilityProps = {
+  spaces: ParkingSpace[];
 };
 
-import type { FormEvent } from "react";
+export type DeleteParkingProps = {
+  space: ParkingSpace;
+  saveError: string;
+  saving: boolean;
+  onClose: () => void;
+  onDelete: () => void;
+};
 
 export type ResidentModalProps = {
   mode: "add" | "edit" | "delete";
@@ -111,10 +113,6 @@ export type ResidentModalProps = {
   onDelete: () => void;
 };
 
-export type AreaAvailabilityProps = {
-  spaces: ParkingSpace[];
-};
-
 export type ResidentFiltersProps = {
   search: string;
   onSearchChange: (value: string) => void;
@@ -122,12 +120,6 @@ export type ResidentFiltersProps = {
   onAssignmentChange: (value: string) => void;
   selectedSpaceCount: string;
   onSpaceCountChange: (value: string) => void;
-};
-
-export type ParkingTableProps = {
-  spaces: ParkingSpace[];
-  onEdit: (space: ParkingSpace) => void;
-  onDelete: (space: ParkingSpace) => void;
 };
 
 export type AddResidentProps = {
@@ -140,13 +132,6 @@ export type AddResidentProps = {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 };
 
-export type DeleteParkingProps = {
-  space: ParkingSpace;
-  saveError: string;
-  saving: boolean;
-  onClose: () => void;
-  onDelete: () => void;
-};
 
 export type DeleteResidentProps = {
   resident: Resident;
@@ -165,7 +150,7 @@ export type EditResidentProps = {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 };
 
-export type ResidentTableProps = {
+export type ResidentListProps = {
   residents: Resident[];
   onEdit: (resident: Resident) => void;
   onDelete: (resident: Resident) => void;

@@ -1,8 +1,8 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
-import type { ResidentTableProps } from "@/types";
+import type { ResidentListProps } from "@/types";
 
-const ResidentTable = ({ residents, onEdit, onDelete }: ResidentTableProps) => {
+const ResidentTable = ({ residents, onEdit, onDelete }: ResidentListProps) => {
   return (
     <div className="hidden overflow-x-auto md:block">
       <table className="w-full text-left text-md">

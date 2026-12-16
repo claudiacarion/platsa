@@ -1,16 +1,15 @@
 import ParkingStatus from "@/components/ParkingStatus";
-import type { ParkingListPropsWithDelete } from "@/types";
+import type { ParkingListProps } from "@/types";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
 
-const ParkingList = ({ spaces, onEdit, onDelete }: ParkingListPropsWithDelete) => {
+const ParkingList = ({ spaces, onEdit, onDelete }: ParkingListProps) => {
   return (
     <div className="divide-y divide-gray md:hidden">
       {spaces.map(space => (
         <div key={space.id} className="p-4">
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="text-lg font-semibold text-brand">Plats {space.spaceNumber}</span>
-
             <ParkingStatus status={space.status} occupied={space.resident !== null} statusNote={space.statusNote} />
           </div>
 

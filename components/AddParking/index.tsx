@@ -14,11 +14,9 @@ const getNextNumber = (spaces: ParkingSpace[], area: string) => {
   );
 
   let nextNumber = 1;
-
   while (usedNumbers.has(nextNumber)) {
     nextNumber++;
   }
-
   return String(nextNumber).padStart(3, "0");
 };
 
@@ -36,9 +34,7 @@ const AddParking = ({ areas, spaces, onClose, onSave }: AddParkingProps) => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
     if (!area || !spaceNumber.trim()) return;
-
     setSaving(true);
     setSaveError("");
 

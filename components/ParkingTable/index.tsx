@@ -1,9 +1,9 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPen, faTrash } from "@fortawesome/free-solid-svg-icons";
 import ParkingStatus from "@/components/ParkingStatus";
-import type { ParkingTableProps } from "@/types";
+import type { ParkingListProps } from "@/types";
 
-const ParkingTable = ({ spaces, onEdit, onDelete }: ParkingTableProps) => {
+const ParkingTable = ({ spaces, onEdit, onDelete }: ParkingListProps) => {
   return (
     <div className="hidden md:block">
       <table className="w-full text-left text-md table-fixed">

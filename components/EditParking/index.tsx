@@ -10,7 +10,6 @@ const getToday = () => {
   const year = today.getFullYear();
   const month = String(today.getMonth() + 1).padStart(2, "0");
   const day = String(today.getDate()).padStart(2, "0");
-
   return `${year}-${month}-${day}`;
 };
 
@@ -39,7 +38,6 @@ const EditParking = ({ space, residents, onClose, onSave }: EditParkingProps) =>
 
       const assignedSpaces = resident.parkingSpaces.length;
       const isCurrentResident = resident.id === space.residentId;
-
       return matchesSearch && (assignedSpaces < 2 || isCurrentResident);
     });
   }, [residents, residentSearch, space.residentId]);
