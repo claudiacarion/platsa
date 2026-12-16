@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# platsa. - Digital parkeringshantering för BRF
 
-## Getting Started
+Platsa is a web application developed as a graduation project for the FED25 programme. It is designed to help housing associations (BRFs) manage their parking spaces and residents in one central place, replacing manual processes and spreadsheets.
 
-First, run the development server:
+### Live Site: https://platsa-brf.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<p align="center">
+  <img src="public/platsa_desktop.png" width="450" />
+  <img src="public/platsa_mobile.png" width="150" />
+</p>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Dashboard:** Overview of parking spaces, including occupied, available and total spaces, with availability broken down by area.
+- **Parking spaces:** View, add, edit and manage parking spaces. Assign spaces to residents, update their status and remove spaces when needed.
+- **Residents:** Add, edit, search and manage residents, including their apartment numbers and assigned parking spaces.
+- **Search and filters:** Find parking spaces and residents using search fields and filters.
+- **Responsive design:** Separate layouts for desktop and mobile devices.
+- **Authentication:** Administrator login to access the application.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠 Technologies
 
-## Learn More
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Supabase (database and authentication)
+- Font Awesome
 
-To learn more about Next.js, take a look at the following resources:
+## 🧠 Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Platsa uses Supabase to store and manage data. The main database tables are:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `parking_spaces` – stores parking space information, including space numbers, areas, status and resident assignments.
+- `residents` – stores resident information, including names and apartment numbers.
 
-## Deploy on Vercel
+The application uses Supabase Authentication for administrator login.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<p align="center">
+  <img src="public/platsa-diagram.png" width="700" />
+</p>
+
+*Diagram created with GitDiagram*
+
+## 🎯 Project scope
+
+This version focuses on the core functionality needed to manage residents and parking spaces within a housing association. Features such as waiting lists, resident accounts, payment management and support for multiple housing associations are possible areas for future development.
+
+### Grateful for any feedback or suggestions! Thank you! 🙏
